@@ -39,7 +39,7 @@
     "postinstall": "npm ci --prefix companion --no-audit --no-fund"
   },
   "devDependencies": {
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "ws": "^8.23.0"
   }
 }
