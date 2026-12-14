@@ -23,7 +23,7 @@ import { DEFAULT_BROKER_PORT } from './protocol.ts'
 import { fileStateStore } from './state-store.ts'
 
 /** This broker's semantic version, checked against every peer's handshake. */
-export const BROKER_VERSION = '0.1.0'
+export const BROKER_VERSION = '0.1.1'
 
 /** What the command line asked for. */
 interface Options {

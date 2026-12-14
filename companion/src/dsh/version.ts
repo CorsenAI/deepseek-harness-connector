@@ -21,19 +21,20 @@ export const SUPPORTED_DSH = {
   /** Lowest tested `@deepseek-ai/dsh-tools` version, inclusive. Below this the connector refuses. */
   minimum: '0.1.2-rc.1',
   /** Highest version with a passing row in `docs/COMPATIBILITY.md`, inclusive. */
-  maximumTested: '0.2.2-rc.1',
+  maximumTested: '0.3.0-rc.2',
   /**
    * The first version this connector refuses outright: the lowest prerelease of the next minor line.
    *
    * DeepSeek Harness states its APIs are pre-stable, and its minor lines prove it — 0.2 made
    * `agent/created` an awaited event, replaced the profile's linked packages with an in-process
-   * resolution, and moved the provider wire to another protocol, all in its prereleases. Between
+   * resolution, and moved the provider wire to another protocol, all in its prereleases; 0.3
+   * removed the `agent-loop` factory and the declarative `agents` configuration. Between
    * {@link maximumTested} and this bound a runtime is *untested*: it loads, and says so, because
    * refusing every patch release the day it ships would break users for no observed reason. From
    * the next line's first prerelease on, nothing is known and the connector fails closed rather
    * than guessing (ADR 0010).
    */
-  refuseFrom: '0.3.0-0',
+  refuseFrom: '0.4.0-0',
 } as const
 
 /**

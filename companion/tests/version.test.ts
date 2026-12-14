@@ -32,7 +32,7 @@ describe('classifying a DeepSeek Harness runtime', () => {
   it('refuses a far-future version instead of calling it supported', () => {
     // The exact case the review ran. A connector that claims to support a release nobody has seen
     // is claiming something it cannot know.
-    for (const future of ['0.3.0-0', '0.3.0-alpha.1', '0.3.0-rc.2', '0.3.0', '0.9.0', '1.0.0', '999.0.0']) {
+    for (const future of ['0.4.0-0', '0.4.0-alpha.1', '0.4.0-rc.2', '0.4.0', '0.9.0', '1.0.0', '999.0.0']) {
       const verdict = classifyDshVersion(future)
       assert.equal(verdict.status, 'incompatible', `${future} must not be called supported`)
       assert.match(String(verdict.reason), /has not been tested/)
@@ -40,7 +40,7 @@ describe('classifying a DeepSeek Harness runtime', () => {
   })
 
   it('calls a newer release inside the same line untested, and lets it load', () => {
-    for (const newer of ['0.2.2', '0.2.2-rc.2', '0.2.3-alpha.1', '0.2.9']) {
+    for (const newer of ['0.3.0', '0.3.0-rc.3', '0.3.1-alpha.1', '0.3.9']) {
       const verdict = classifyDshVersion(newer)
       assert.equal(verdict.status, 'untested', `${newer} is newer than tested, not incompatible`)
       assert.match(String(verdict.reason), /nothing has been verified/)
@@ -54,15 +54,15 @@ describe('classifying a DeepSeek Harness runtime', () => {
   })
 
   it('orders prereleases below their release, as semantic versioning requires', () => {
-    // `0.2.2-rc.1` precedes `0.2.2`, so the release past the tested candidate is untested, not
-    // tested; and every prerelease of the next line sits at or past `0.3.0-0`, so none of them is
+    // `0.3.0-rc.2` precedes `0.3.0`, so the release past the tested candidate is untested, not
+    // tested; and every prerelease of the next line sits at or past `0.4.0-0`, so none of them is
     // let in as merely untested. Getting either backwards would claim what was never run.
-    assert.equal(classifyDshVersion('0.2.2-rc.1').status, 'tested')
-    assert.equal(classifyDshVersion('0.2.2').status, 'untested')
-    assert.equal(classifyDshVersion('0.2.99').status, 'untested')
-    assert.equal(classifyDshVersion('0.3.0-alpha.1').status, 'incompatible')
+    assert.equal(classifyDshVersion('0.3.0-rc.2').status, 'tested')
+    assert.equal(classifyDshVersion('0.3.0').status, 'untested')
+    assert.equal(classifyDshVersion('0.3.99').status, 'untested')
+    assert.equal(classifyDshVersion('0.4.0-alpha.1').status, 'incompatible')
     // The lines in between were bracketed by tested lanes.
-    for (const between of ['0.1.5-rc.2', '0.1.7-rc.2', '0.2.0-rc.2', '0.2.1-rc.5']) {
+    for (const between of ['0.1.5-rc.2', '0.1.7-rc.2', '0.2.0-rc.2', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.2-rc.5', '0.3.0-alpha.1']) {
       assert.equal(classifyDshVersion(between).status, 'tested', between)
     }
   })
@@ -80,7 +80,7 @@ describe('classifying a DeepSeek Harness runtime', () => {
     // Escape every metacharacter, not only the dot: a version is text to find, not a pattern.
     const literal = (value: string): RegExp => new RegExp(value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
     assert.match(text, literal(SUPPORTED_DSH.minimum))
-    assert.match(text, /0\.3\.0 and its prereleases are refused/)
+    assert.match(text, /0\.4\.0 and its prereleases are refused/)
     assert.match(text, literal(SUPPORTED_DSH.maximumTested))
     assert.match(text, /tested/)
   })

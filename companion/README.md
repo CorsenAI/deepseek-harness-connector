@@ -10,7 +10,7 @@ DeepSeek.
 ## Install
 
 ```bash
-dsh plugin --profile web add https://github.com/CorsenAI/deepseek-harness-connector/releases/download/v0.1.0/corsen-ai-dsh-browser-connector-0.1.0.tgz
+dsh plugin --profile web add https://github.com/CorsenAI/deepseek-harness-connector/releases/download/v0.1.1/corsen-ai-dsh-browser-connector-0.1.1.tgz
 ```
 
 The package is served as a tarball from the project's GitHub release of the same version, not from

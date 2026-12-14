@@ -20,7 +20,7 @@ set -euo pipefail
 
 PROFILE="web"
 # Kept equal to the extension's and the companion's version (a unit test checks the three).
-VERSION="0.1.0"
+VERSION="0.1.1"
 PACKAGE="https://github.com/CorsenAI/deepseek-harness-connector/releases/download/v$VERSION/corsen-ai-dsh-browser-connector-$VERSION.tgz"
 UNINSTALL=0
 BROKER_PORT="${DSH_CONNECTOR_PORT:-8781}"

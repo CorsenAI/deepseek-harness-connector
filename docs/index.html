@@ -37,7 +37,7 @@
 
 <h2 id="install">Install</h2>
 <p>Requires DeepSeek Harness (<code>dsh</code>), Node.js 22.19 or newer, and pnpm on <code>PATH</code> (<code>dsh plugin</code> forwards to it: <code>npm install -g pnpm</code>).</p>
-<pre><code>dsh plugin --profile web add https://github.com/CorsenAI/deepseek-harness-connector/releases/download/v0.1.0/corsen-ai-dsh-browser-connector-0.1.0.tgz
+<pre><code>dsh plugin --profile web add https://github.com/CorsenAI/deepseek-harness-connector/releases/download/v0.1.1/corsen-ai-dsh-browser-connector-0.1.1.tgz
 dsh plugin --profile web exec dsh-connector-broker --pairing-code</code></pre>
 <p>The companion is the tarball on this project's release of the same version; <code>dsh plugin add</code> downloads it like any tarball URL, and the extension's setup card shows this command for its own version. A newer release is the same command with the newer URL.</p>
 <p>Start DeepSeek Harness — the connector starts its local broker by itself when nothing is listening — then install the Chrome extension from the Chrome Web Store, open its side panel, type the pairing code once, pick your session, and press <strong>Attach</strong>. The panel's setup card says whether the connector is reachable and shows these commands for your system. Installers that do all of this and print the code are in the repository (<code>scripts/install.sh</code>, <code>scripts/Install Connector.cmd</code>).</p>
@@ -45,7 +45,7 @@ dsh plugin --profile web exec dsh-connector-broker --pairing-code</code></pre>
 <h2>Compatibility</h2>
 <table>
   <tr><th>Connector</th><th>DeepSeek Harness</th><th>Chrome</th></tr>
-  <tr><td>0.1.0</td><td><code>@deepseek-ai/dsh</code> 0.1.2-rc.1 through 0.2.2-rc.1 (tested, including 0.2.1-rc.5, npm <code>latest</code> on 2026-11-05); later 0.2 releases load with a notice; the 0.3 line, its prereleases included, is refused until tested</td><td>120 or newer, on Windows, macOS and Linux</td></tr>
+  <tr><td>0.1.1</td><td><code>@deepseek-ai/dsh</code> 0.1.2-rc.1 through 0.3.0-rc.2 (tested, including 0.3.0-rc.2, npm <code>latest</code> on 2026-12-14); later 0.3 releases load with a notice; the 0.4 line, its prereleases included, is refused until tested</td><td>120 or newer, on Windows, macOS and Linux</td></tr>
 </table>
 <p>The extension and the companion are released together at the same version; a mismatch is shown as a clear "update required" message, never undefined behaviour.</p>
 

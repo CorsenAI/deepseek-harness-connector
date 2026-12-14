@@ -339,7 +339,7 @@ describe('the released pair, installed as a user installs it', () => {
     const gate = await import(pathToFileURL(join(installed, 'lib', 'dsh', 'version.js')).href) as {
       classifyDshVersion: (value: string) => { status: string }
     }
-    for (const version of [dshVersion, '0.1.1', '0.1.2-rc.1', '0.1.5-rc.2', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.9', '0.3.0-0', '0.3.0-alpha.1', '0.3.0', '1.0.0']) {
+    for (const version of [dshVersion, '0.1.1', '0.1.2-rc.1', '0.1.5-rc.2', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.9', '0.3.0-0', '0.3.0-alpha.1', '0.3.0-rc.2', '0.3.0', '0.3.9', '0.4.0-0', '0.4.0-alpha.1', '0.4.0', '1.0.0']) {
       const accepted: boolean = evaluate(packaged, {}, version) === undefined
       const loads: boolean = gate.classifyDshVersion(version).status !== 'incompatible'
       assert.equal(accepted, loads, `DeepSeek Harness ${version}: its rule ${accepted ? 'accepts' : 'refuses'} the package, the connector ${loads ? 'loads' : 'refuses'}`)

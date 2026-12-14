@@ -1,6 +1,6 @@
 {
   "name": "deepseek-harness-connector",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Development and test orchestration for the DeepSeek Harness Connector: a Chrome extension (extension/, the Chrome Web Store package) and a DeepSeek Harness plugin with its local broker (companion/, the package @corsen-ai/dsh-browser-connector, served as a tarball from the GitHub release: dsh plugin --profile web add https://github.com/CorsenAI/deepseek-harness-connector/releases/download/v0.1.0/corsen-ai-dsh-browser-connector-0.1.0.tgz). Unofficial, by Corsen AI.",
   "repository": {

@@ -17,6 +17,7 @@ by runs, not assumptions.
 | `@deepseek-ai/dsh` 0.1.5-rc.2 (npm `next` on 2026-09-11) with `@deepseek-ai/dsh-tools` 0.1.5-rc.2, `@deepseek-ai/cordis` 4.0.2 | 0.1.0 | 1 | **tested** | Same runs as the row above, on the `next` installation | Same: no real provider key |
 | `@deepseek-ai/dsh` 0.2.1-rc.5 (npm `latest` on 2026-11-05) with `@deepseek-ai/dsh-tools` 0.2.1-rc.5, `@deepseek-ai/cordis` 4.0.5 | 0.1.0 | 1 | **tested** | `docs/TEST-EVIDENCE.md`, 2026-11-05 (Ubuntu 26.04, macOS 27.2, Windows 11 on ARM64): gate AQ 7/7 and the live turns 3/3 against this installation on each — the packaged tarball installed with `dsh plugin add`, accepted by DeepSeek Harness's own `engines.dsh` rule and described by its own Plugins-page metadata reader, the plugin applied in a real `dsh` process, its broker started, three turns through DeepSeek Harness's own mock provider; the installer suite including the default-home phase | No real provider key |
 | `@deepseek-ai/dsh` 0.2.2-rc.1 (npm `next` on 2026-11-05) with `@deepseek-ai/dsh-tools` 0.2.2-rc.1, `@deepseek-ai/cordis` 4.1.0 | 0.1.0 | 1 | **tested** | Same runs as the row above, on the `next` installation; the companion's typecheck and unit suite run against these packages (its dev dependencies) | Same: no real provider key |
+| `@deepseek-ai/dsh` 0.3.0-rc.2 (npm `latest` and `next` on 2026-12-14) with `@deepseek-ai/dsh-tools` 0.3.0-rc.2, `@deepseek-ai/cordis` 4.2.0 | 0.1.1 | 1 | **tested** | `docs/TEST-EVIDENCE.md`, 2026-12-14 (Ubuntu 26.04): gate AQ 7/7 and the live turns 3/3 against this installation — the packaged 0.1.1 tarball installed with `dsh plugin add`, accepted by DeepSeek Harness's own `engines.dsh` rule, the plugin applied in a real `dsh` process, its broker started, three turns through DeepSeek Harness's own mock provider; the Linux installer suite (35 expectations); the companion's typecheck and unit suite against these packages (its dev dependencies). The same ten cases pass against 0.3.0-alpha.1, 0.3.0-rc.1 and 0.2.3-alpha.4 | No real provider key. macOS and Windows were not run by hand for this row; the hosted installer lanes run there |
 
 The two 0.1 rows were run again on 2026-11-05 at the code that adds the 0.2 rows, against
 `@deepseek-ai/dsh` 0.1.2-rc.1 and 0.1.5-rc.2: gate AQ 5/5 plus the `engines.dsh` case skipped
@@ -45,18 +46,32 @@ Read from the 0.2.2-rc.1 source and confirmed by the runs above:
 | A new `browser-use` registration service (`@deepseek-ai/dsh-browser-use`), one browser provider per composition, with experimental Playwright MCP, Chrome DevTools MCP and Stagehand providers, none mounted by default | none today; see "Other browser tools in the same profile" below |
 | The DeepSeek Harness home is unchanged: a non-blank `DSH_HOME`, else `~/.dsh` on every platform | the connector and both installers had used `%LOCALAPPDATA%\dsh` on Windows; fixed on 2026-11-05, on both lines |
 
+### What changed on the 0.3 line, and what it meant here
+
+Read from the 0.3.0-alpha.1 to 0.3.0-rc.2 release notes and confirmed by the runs above:
+
+| Change in DeepSeek Harness | Effect on the connector |
+|---|---|
+| The `agent-loop` factory and the declarative `agents` configuration are removed; agents are created and resumed through `ctx.agents` | none: the connector creates no agent. `agent/created` and `agent/disposed` still reach its session observer, and `ToolRunContext.agent` still carries the session (the live turns announce and route by it) |
+| The runtime state of `dsh-session-projection` moved into `SessionData` | none: the connector reads no session projection |
+| `defineTool`, `tools.register` and the attachment service (`saveImage`, `ImageAttachmentRef`) | unchanged: the companion typechecks against 0.3.0-rc.2 without an edit, and the screenshot turns pass |
+| A standard connection-authentication API for plugins, and MCP/CLI connectors managed by DeepSeek Harness | none today; the connector keeps its own pairing code and loopback broker |
+
+No source file under `companion/src/` changed for the 0.3 line except the declared range and the
+version constants.
+
 ## Declared range
 
 `companion/src/dsh/version.ts`:
 
 ```
 minimum:       0.1.2-rc.1   (inclusive; below this the connector refuses to load)
-maximumTested: 0.2.2-rc.1   (inclusive; the highest version with a passing row above)
-refuseFrom:    0.3.0-0      (the first prerelease of the 0.3 line; from there on it refuses to load)
+maximumTested: 0.3.0-rc.2   (inclusive; the highest version with a passing row above)
+refuseFrom:    0.4.0-0      (the first prerelease of the 0.4 line; from there on it refuses to load)
 ```
 
 The same range is declared to DeepSeek Harness as `engines.dsh` in `companion/package.json`:
-`>=0.1.2-rc.1 <0.3.0-0`. DeepSeek Harness 0.2.1 and later evaluate it at installation and at profile
+`>=0.1.2-rc.1 <0.4.0-0`. DeepSeek Harness 0.2.1 and later evaluate it at installation and at profile
 startup, before any of the connector's code runs; the released-pair suite checks, version by
 version, that DeepSeek Harness's own evaluator and the connector's gate agree (ADR 0010).
 
@@ -83,7 +98,8 @@ and the upstream lane below exists to find out before a user does.
 |---|---|
 | `@deepseek-ai/dsh-tools` 0.0.1-rc.x (npm `latest` at baseline) | Older tool-registry API; untested. Refused at load. |
 | Anything before 0.1.2-rc.1 | Untested. Refused at load. |
-| Anything from 0.3.0-0 on (the 0.3 line's prereleases included) | A new pre-stable minor line changes what this connector depends on — the 0.2 prereleases did. Refused at installation by DeepSeek Harness (`engines.dsh`, from 0.2.1) and at load by the connector, until a row above says otherwise. |
+| Anything from 0.4.0-0 on (the 0.4 line's prereleases included) | A new pre-stable minor line changes what this connector depends on — the 0.2 prereleases did; the 0.3 line was refused the same way until 0.1.1 tested it. Refused at installation by DeepSeek Harness (`engines.dsh`, from 0.2.1) and at load by the connector, until a row above says otherwise. |
+| Connector 0.1.0 on the 0.3 line | 0.1.0 declares `<0.3.0-0` and is refused at installation by DeepSeek Harness 0.3; use 0.1.1. |
 
 ## Known upstream limitations
 
