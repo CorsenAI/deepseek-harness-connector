@@ -16,7 +16,7 @@ except what your own DeepSeek Harness sends to the model provider you configured
 
 ## Status
 
-**0.1.0.** The routing core, the transport, the DeepSeek Harness plugin, the
+**0.1.1.** The routing core, the transport, the DeepSeek Harness plugin, the
 Chrome extension with all twenty-one browser actions, the installers, and the release packaging work
 end to end and are covered by 392 tests: 298 unit and protocol tests, 17 cases running the shipped
 page module in a real Chrome, and 77 real-browser end-to-end cases — multi-session isolation, a
@@ -37,7 +37,7 @@ for the evidence per version and platform. The release artifacts build byte-iden
 three platforms with the official Node.js builds. The Store listing, screenshots and privacy page are in `store/`.
 
 `docs/TEST-MATRIX.md` lists every release gate and its honest state. The companion is the tarball
-on the GitHub release [`v0.1.0`](https://github.com/CorsenAI/deepseek-harness-connector/releases/tag/v0.1.0)
+on the GitHub release [`v0.1.1`](https://github.com/CorsenAI/deepseek-harness-connector/releases/tag/v0.1.1)
 (ADR 0011); the privacy policy is at
 [corsen.ai/privacy/deepseek-harness-connector](https://corsen.ai/privacy/deepseek-harness-connector/).
 The extension goes to the Chrome Web Store with the material in `store/`; until its listing is
@@ -79,7 +79,7 @@ installers check for all three before creating anything.
 **1. Install the connector into a DeepSeek Harness profile.**
 
 ```bash
-dsh plugin --profile web add https://github.com/CorsenAI/deepseek-harness-connector/releases/download/v0.1.0/corsen-ai-dsh-browser-connector-0.1.0.tgz
+dsh plugin --profile web add https://github.com/CorsenAI/deepseek-harness-connector/releases/download/v0.1.1/corsen-ai-dsh-browser-connector-0.1.1.tgz
 ```
 
 The companion is a tarball on the project's GitHub release of the same version — not on a package

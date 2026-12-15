@@ -1691,3 +1691,32 @@ github.com URL is checked (above). What remains is Google's review.
   maintainer — and `required_status_checks` on the sixteen gating checks, CodeQL included; bypass:
   the repository administrator role, always). `GET repos/…/rules/branches/main` lists the four
   rules as applying to `main`.
+
+## 2026-12-14 — DeepSeek Harness 0.3 and connector 0.1.1
+
+DeepSeek Harness 0.3.0-rc.2 became npm `latest` and `next` (0.3.0-rc.1 was `next` from 2026-12-12).
+The hosted `next` and `upstream` lanes failed from 2026-12-12 and the `released`, `installer` and
+`released pair` lanes from 2026-12-14, all at the same step: `dsh plugin add` refusing connector
+0.1.0 for its `engines.dsh` `<0.3.0-0` — the refusal ADR 0010 decides, until the line is tested.
+
+Environment: Ubuntu 26.04.1 (native, x86-64, Node 26.8.1, pnpm 12.4.1), the connector at 0.1.1 with
+the range `>=0.1.2-rc.1 <0.4.0-0`, artifacts built by `scripts/package.mjs`.
+
+| Command | Result |
+|---|---|
+| `npm run typecheck` (companion dev dependencies at `@deepseek-ai/dsh-tools` 0.3.0-rc.2, `dsh-attachment` 0.3.0-rc.2, `cordis` 4.2.0, `schemastery` 3.20.0) | pass, no source edit |
+| `npm run test:unit` | 298 pass |
+| `npm run test:page` | 17 pass |
+| `xvfb-run --auto-servernum -- npm run test:e2e` | 75 pass, 2 skipped (the released-pair and live-turn suites without `DSH_BIN_DIR`) |
+| `tests/e2e/released-pair.test.ts` and `tests/e2e/live-turn.test.ts` with `DSH_BIN_DIR` at `@deepseek-ai/dsh` 0.3.0-rc.2, 0.3.0-rc.1, 0.3.0-alpha.1, 0.2.3-alpha.4 and 0.2.2-rc.1, each with the mock provider of the same version | 10 pass on each |
+| the same against 0.1.2-rc.1 | 8 pass, 2 skipped (that version reads no `engines.dsh` and has no metadata reader) |
+| `tests/installer/linux-installer.sh` against 0.3.0-rc.2 | 35 expectations met |
+
+Artifacts: `dsh-browser-connector-extension-0.1.1.zip` `d018da15d14b5f0490da8ed52b973d62bada14bfa7410f879f990859830e36fc` (72311 bytes),
+`corsen-ai-dsh-browser-connector-0.1.1.tgz` `132366450b04dcf7542dad772ce71f849a9020421a43823a89d0f735df95585a` (80071 bytes).
+
+### What this does not prove
+
+macOS and Windows were not run by hand. No real provider key was used. The release `v0.1.1` is not
+published by this entry, and the extension at 0.1.1 is not submitted to the Chrome Web Store.
+

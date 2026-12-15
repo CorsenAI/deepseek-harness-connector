@@ -22,7 +22,7 @@ import { registerBrowserTools } from './dsh/tools.ts'
 import { detectDshVersion, supportedRangeText } from './dsh/version.ts'
 
 /** This connector's semantic version. Kept in step with `package.json` by the release gate. */
-export const CONNECTOR_VERSION = '0.1.0'
+export const CONNECTOR_VERSION = '0.1.1'
 
 export const name = 'corsen-browser-connector'
 

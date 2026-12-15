@@ -22,7 +22,7 @@
 
 .EXAMPLE
   .\install.ps1
-  .\install.ps1 -Profile headless -Package .\corsen-ai-dsh-browser-connector-0.1.0.tgz
+  .\install.ps1 -Profile headless -Package .\corsen-ai-dsh-browser-connector-0.1.1.tgz
   .\install.ps1 -Uninstall
 #>
 [CmdletBinding()]
@@ -34,7 +34,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 # Kept equal to the extension's and the companion's version (a unit test checks the three).
-$Version = "0.1.0"
+$Version = "0.1.1"
 if (-not $Package) {
   $Package = "https://github.com/CorsenAI/deepseek-harness-connector/releases/download/v$Version/corsen-ai-dsh-browser-connector-$Version.tgz"
 }

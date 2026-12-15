@@ -66,3 +66,9 @@ minor line. The old boundary, `refuseFrom: 0.2.0`, let every `0.2.0-*` prereleas
 - A new DeepSeek Harness minor line needs a connector release before its users can use the
   connector. That is the cost of not guessing, and the scheduled upstream CI lane exists to make the
   release early.
+
+## Amendment (2026-12-14)
+
+DeepSeek Harness 0.3.0-rc.2 became npm `latest`. The boundary moved as decision 1 prescribes, with
+connector 0.1.1: tested to `0.3.0-rc.2`, refused from `0.4.0-0`, `engines.dsh` `>=0.1.2-rc.1 <0.4.0-0`
+(`docs/COMPATIBILITY.md`). Nothing else in this decision changed.
