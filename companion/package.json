@@ -87,7 +87,7 @@
     "@deepseek-ai/dsh-tools": "0.3.0-rc.2",
     "@deepseek-ai/schemastery": "3.20.0",
     "@types/chrome": "^0.2.8",
-    "@types/node": "^22.15.0",
+    "@types/node": "^22.20.8",
     "@types/ws": "^8.5.13",
     "typescript": "^5.7.0",
     "@deepseek-ai/dsh-attachment": "0.3.0-rc.2",
